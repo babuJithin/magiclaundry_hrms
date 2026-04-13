@@ -1,0 +1,466 @@
+<odoo>
+    <data>
+<!--    <template id="somerset_gratuity_report_template">-->
+<!--            <t t-call="web.external_layout">-->
+<!--            <div class="page">-->
+<!--                <div>-->
+<!--                    <span style="color:black"><h3><strong><center>FINAL SETTLEMENT</center></strong></h3></span>-->
+<!--                </div>-->
+
+<!--                        <div style="display:inline;float:left;font-size:14px" class="col-9">-->
+<!--                            <table width="100%">-->
+<!--                                 <tr>-->
+<!--                                    <td style="border:1pt solid black;padding:6px;width:30%;"><strong>Name</strong></td>-->
+<!--                                    <td style="border:1pt solid black;padding:6px;width:30%;"><div t-field="doc.employee_name"/></td>-->
+<!--                                </tr>-->
+<!--                                <tr>-->
+<!--                                    <td style="border:1pt solid black;padding:6px;width:30%;"><strong>Emp Code</strong></td>-->
+<!--                                    <td style="border:1pt solid black;padding:6px;width:30%;"><div t-field="doc.employee_name.emp_id"/></td>-->
+<!--                                </tr>-->
+<!--                                <tr>-->
+<!--                                    <td style="border:1pt solid black;padding:6px;width:30%;"><strong>Department</strong></td>-->
+<!--                                    <td style="border:1pt solid black;padding:6px;width:30%;"><div t-field="doc.employee_name.department_id"/></td>-->
+
+<!--                                </tr>-->
+<!--                                <tr>-->
+<!--                                    <td style="border:1pt solid black;padding:6px;width:30%;"><strong> QID No </strong></td>-->
+<!--                                    <td style="border:1pt solid black;padding:6px;width:30%;"><div t-field="doc.employee_name.qatar_id"/></td>-->
+
+<!--                                </tr>-->
+<!--                                 <tr>-->
+<!--                                    <td style="border:1pt solid black;padding:6px;width:30%;"><strong> Nationality </strong></td>-->
+<!--                                    <td style="border:1pt solid black;padding:6px;width:30%;"><div t-field="doc.employee_name.country_id"/></td>-->
+
+<!--                                </tr>-->
+<!--                            </table>-->
+<!--                        </div>-->
+<!--                        <div style="display:inline;float:right;font-size:14px;border:1px solid grey;" class="col-3">-->
+<!--                            <div class="text-center" style="padding:1px;">-->
+<!--                                <t t-if="doc.employee_name.image_1920">-->
+<!--                                    <img alt="Logo1" style="width: 140pt; height:125pt;"  t-attf-src="data:image/*;base64,{{doc.employee_name.image_1920}}" />-->
+<!--                                </t>-->
+<!--                                <t t-else="">-->
+<!--                                     <span><br/><br/><br/><br/><b> insert photo </b><br/><br/><br/><br/></span>-->
+<!--                                </t>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                    <table width="100%">-->
+
+<!--                        <tr>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><strong> Passport No </strong></td>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.employee_name.passport_id"/></td>-->
+
+<!--                        </tr>-->
+<!--                        <tr>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><strong> Passport Expiry </strong></td>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.employee_name.passport_expiry"/></td>-->
+
+<!--                        </tr>-->
+<!--                        <tr>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Joined Date</strong></td>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.joined_date"/></td>-->
+<!--                        </tr>-->
+<!--                        <tr>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Resignation/Termination Date</strong></td>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.employee_name.resign_date"/></td>-->
+<!--                        </tr>-->
+<!--                        <tr>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Resignation/Termination Reason</strong></td>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.comments"/></td>-->
+<!--                        </tr>-->
+<!--                        <tr>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Total Work Years</strong></td>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.worked_years"/></td>-->
+<!--                        </tr>-->
+
+<!--                    </table>-->
+<!--                    <br/>-->
+<!--                    <h6><b>SALARY BREAKDOWN</b></h6>-->
+<!--                    <table width="100%">-->
+<!--                        <tr>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Basic Salary</strong></td>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.salary"/></td>-->
+<!--                        </tr>-->
+<!--                            <tr>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Transportation</strong></td>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.transportation_allw"/></td>-->
+<!--                            </tr>-->
+
+<!--                            <tr>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Accommodation</strong></td>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.hra_allw"/></td>-->
+<!--                            </tr>-->
+
+<!--                            <tr>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Food</strong></td>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.food_allw"/></td>-->
+<!--                            </tr>-->
+
+<!--                            <tr>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Profession</strong></td>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.prof_allw"/></td>-->
+<!--                            </tr>-->
+
+<!--                            <tr>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Living</strong></td>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.living_allw"/></td>-->
+<!--                            </tr>-->
+
+<!--                            <tr>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Medical</strong></td>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.med_allw"/></td>-->
+<!--                            </tr>-->
+
+<!--                            <tr>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Social</strong></td>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.social_allw"/></td>-->
+<!--                            </tr>-->
+
+<!--                            <tr>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Property</strong></td>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.property_allw"/></td>-->
+<!--                            </tr>-->
+
+<!--                            <tr>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Other</strong></td>-->
+<!--                                <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.other_allw"/></td>-->
+<!--                            </tr>-->
+
+<!--                    </table>-->
+<!--                    <br/>-->
+
+<!--                    <table width="100%">-->
+<!--                        <h6><b><span t-esc="doc.last_payslip_id.name"></span></b></h6>-->
+<!--                        <tr>-->
+<!--                            <td style="border:1pt solid black;padding:6px;"><strong>Payslip Month Days : </strong> <span t-esc="doc.last_payslip_id.current_month_days"/></td>-->
+<!--                            <td style="border:1pt solid black;padding:6px;"><strong>Salary Entitle Days : </strong> <span t-esc="doc.last_payslip_id.work_days"/></td>-->
+<!--                            <td style="border:1pt solid black;padding:6px;"><strong>Salary Amount : <span t-esc="doc.last_payslip_id.line_ids.filtered(lambda line:line.code == 'NET')[0].amount">  </span> QR </strong></td>-->
+<!--                        </tr>-->
+<!--                    </table><br/>-->
+
+<!--                    <br/>-->
+<!--                    <h6><b>GRATUITY</b></h6>-->
+<!--                    <table width="100%">-->
+<!--                        <tr>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Gratuity</strong></td>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.gratuity_days"/></td>-->
+<!--                        </tr>-->
+<!--                        <tr>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Entitle Days (21/365)</strong></td>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><div t-field="doc.gratuity_entitle_days"/></td>-->
+
+<!--                        </tr>-->
+<!--                        <tr>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Gratuity Amount</strong></td>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><span t-esc="'%.2f' % doc.gratuity_amount"/> QR </td>-->
+<!--                        </tr>-->
+<!--                        <tr>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><strong>Gratuity Payable</strong></td>-->
+<!--                            <td style="border:1pt solid black;padding:6px;width:50%;"><span t-esc="'%.2f' % doc.gratuity_payable"/> QR </td>-->
+<!--                        </tr>-->
+
+
+<!--                     </table>-->
+
+<!--                    <br/>-->
+<!--                    <table class="table-borderless" width="100%" >-->
+<!--                        <tr>-->
+<!--                            <td><h6><strong>Total Amount Payable : </strong> <b><span t-esc="'%.2f' % doc.total_payable_amount"/> QR </b> </h6></td>-->
+<!--                        </tr>-->
+<!--                        <tr>-->
+<!--                            <td><h6><strong>Amount in words QR : </strong> <b><span t-esc="doc.words"/> Only </b> </h6></td>-->
+<!--                        </tr>-->
+<!--                    </table>-->
+
+<!--&lt;!&ndash;                    <br/>&ndash;&gt;-->
+
+
+<!--                    <br/>-->
+<!--                    <div class="float-left;">-->
+<!--                        <span style="font-size:14px;"><b>Remarks :</b></span>-->
+<!--                    </div>-->
+<!--                    <br/><br/><br/>-->
+<!--                    <div>-->
+<!--                        <p style="font-size:14px;">-->
+<!--                            H/e/She received all his/her dues from the company in time and has no further claims.-->
+<!--                            I hereby agree to the amounts mentioned in this Final Settlement document and accepted the amount in full.-->
+<!--                        </p>-->
+<!--                        <div class="float-left;">-->
+<!--                            <span style="font-size:12px;"><b>Name :</b></span><br/><br/>-->
+<!--                            <span style="font-size:12px;"><b>Signature :</b></span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                     <br/><br/><br/>-->
+<!--                    <table width="100%" class="table-borderless">-->
+<!--                        <thead>-->
+<!--                            <tr>-->
+<!--                                <td style="width:33%" class="text-start"> Prepared by : <br/><br/><b><t t-if="doc.prepared_by"><span t-esc="doc.prepared_by.name"/></t><t t-else=""><span>Ajith C Jacob</span></t></b><br/><br/><br/></td>-->
+<!--                                <td style="width:34%" class="text-center"><b></b></td>-->
+<!--                                <td style="width:33%" class="text-end"> Checked by : <br/><br/><b><t t-if="doc.checked_by"><span t-esc="doc.checked_by.name"/></t><t t-else=""><span>Dax Rodrigues</span></t></b><br/><br/><br/></td>-->
+<!--                            </tr>-->
+<!--                            <tr>-->
+<!--                                <td style="width:33%" class="text-center"> Noted by : <br/><br/><br/></td>-->
+<!--                                <td style="width:34%" class="text-center"><span></span><br/><br/><br/></td>-->
+<!--                                <td style="width:33%" class="text-start">Approved by :<br/><br/><br/></td>-->
+<!--                            </tr>-->
+<!--                            <tr>-->
+<!--                                <td style="width:33%" class="text-center"> <t t-if="doc.noted_by"><b><span t-esc="doc.noted_by.name"/></b><br/><span t-esc="doc.noted_by.job_id.name"/></t><t t-else=""><b><span>Vignesh Prabu</span></b><br/><span>General Manager</span></t></td>-->
+<!--                                <td style="width:34%" class="text-center"> <t t-if="doc.approved_by"><b><span t-esc="doc.approved_by[0].name"/></b><br/><span t-esc="doc.approved_by[0].job_id.name"/></t><t t-else=""><b><span>Jacob V. Jacob</span></b><br/><span> VP - Finance &amp; Administration</span></t></td>-->
+<!--                                <td style="width:33%" class="text-end"> <t t-if="doc.approved_by"><b><span t-esc="doc.approved_by[1].name"/></b><br/><span t-esc="doc.approved_by[1].job_id.name"/></t><t t-else=""><b><span>Ahmed Al Majed</span></b><br/><span>Chairman</span></t></td>-->
+<!--                            </tr>-->
+<!--                        </thead>-->
+<!--                    </table>-->
+
+
+<!--                </div>-->
+<!--            </t>-->
+<!--     </template>-->
+
+<template id="gratuity_report_template">
+  <t t-name="emp_gratuity_settlement.gratuity_report_template">
+    <t t-call="web.basic_layout">
+      <t t-foreach="docs" t-as="doc">
+        <t t-set="data" t-value="report_data[doc.id]"/>
+        <t t-set="salary" t-value="data['salary_breakdown']"/>
+        
+        <div class="page">
+          <div class="text-center" style="margin-top: 0mm; padding-top: 0mm;">
+            <h4 style="margin: 0mm; padding: 0mm;"><b><span t-field="doc.employee_name.company_id.name"/></b></h4>
+            <h6 style="margin: 2mm 0mm 0mm 0mm; padding: 0mm;">
+              <span t-field="doc.employee_name.company_id.street"/>, 
+              <span t-field="doc.employee_name.company_id.city"/>, 
+              <span t-field="doc.employee_name.company_id.state_id.name"/>, 
+              <span t-field="doc.employee_name.company_id.country_id.name"/> | 
+              <span t-field="doc.employee_name.company_id.email"/>
+            </h6>
+          </div>
+          <br/>
+          <h3 class="text-center" style="margin-top: 0mm; padding-top: 0mm;"><b>GRATUITY SETTLEMENT</b></h3>
+          
+          <!-- Header: Employee info + Photo -->
+          <div class="row" style="margin-top:12px;">
+            <div class="col-8">
+              <table style="width:100%; font-size:12px; border-collapse:collapse;">
+                <tr>
+                  <td style="border:1pt solid #000; padding:6px; width:35%;"><b>Name</b></td>
+                  <td style="border:1pt solid #000; padding:6px;"><span t-esc="doc.employee_name.name or ''"/></td>
+                </tr>
+                <tr>
+                  <td style="border:1pt solid #000; padding:6px;"><b>Emp Code</b></td>
+                  <td style="border:1pt solid #000; padding:6px;"><span t-esc="doc.employee_name.emp_id or ''"/></td>
+                </tr>
+                <tr>
+                  <td style="border:1pt solid #000; padding:6px;"><b>Department</b></td>
+                  <td style="border:1pt solid #000; padding:6px;"><span t-esc="(doc.employee_name.department_id and doc.employee_name.department_id.display_name) or ''"/></td>
+                </tr>
+                <tr>
+                  <td style="border:1pt solid #000; padding:6px;"><b>QID No</b></td>
+                  <td style="border:1pt solid #000; padding:6px;"><span t-esc="doc.employee_name.qatar_id or ''"/></td>
+                </tr>
+                <tr>
+                  <td style="border:1pt solid #000; padding:6px;"><b>Nationality</b></td>
+                  <td style="border:1pt solid #000; padding:6px;"><span t-esc="(doc.employee_name.country_id and doc.employee_name.country_id.name) or ''"/></td>
+                </tr>
+                <tr>
+                  <td style="border:1pt solid #000; padding:6px;"><b>Passport No</b></td>
+                  <td style="border:1pt solid #000; padding:6px;"><span t-esc="doc.employee_name.passport_id or ''"/></td>
+                </tr>
+                <tr>
+                  <td style="border:1pt solid #000; padding:6px;"><b>Passport Expiry</b></td>
+                  <td style="border:1pt solid #000; padding:6px;"><span t-esc="doc.employee_name.passport_expiry or ''"/></td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="col-4" style="text-align:center; border:1pt solid #aaa; padding:6px;">
+              <t t-if="doc.employee_name.image_1920">
+                <img style="max-width:140pt; max-height:125pt;"
+                     t-att-src="'data:image/*;base64,%s' % (doc.employee_name.image_1920)"/>
+              </t>
+              <t t-else="">
+                <div style="height:125pt; display:flex; align-items:center; justify-content:center;">
+                  <b>Insert Photo</b>
+                </div>
+              </t>
+            </div>
+          </div>
+
+          <!-- Employment dates & reason -->
+          <table style="width:100%; margin-top:10px; font-size:12px; border-collapse:collapse; table-layout:fixed;">
+          <tr>
+            <td style="border:1pt solid #000; padding:6px; width:17.5%;"><b>Joined Date</b></td>
+            <td style="border:1pt solid #000; padding:6px; width:32.5%;"><span t-field="doc.joined_date"/></td>
+            <td style="border:1pt solid #000; padding:6px; width:17.5%;"><b>Last Rejoin Date</b></td>
+            <td style="border:1pt solid #000; padding:6px; width:32.5%;">
+              <span t-esc="data['last_rejoining_date']"/>
+            </td>
+          </tr>
+          <tr>
+            <td style="border:1pt solid #000; padding:6px; width:17.5%;"><b>Resignation/Termination Date</b></td>
+            <td style="border:1pt solid #000; padding:6px; width:32.5%;"><span t-field="doc.date_of_exit"/></td>
+            <td style="border:1pt solid #000; padding:6px; width:17.5%;"><b>Resignation/Termination Reason</b></td>
+            <td style="border:1pt solid #000; padding:6px; width:32.5%; word-wrap:break-word; word-break:break-word; white-space:normal; overflow-wrap:break-word;">
+              <span t-esc="doc.comments or ''"/>
+            </td>
+          </tr>
+        </table>
+
+          <!-- Salary Breakdown -->
+          <h6 style="margin-top:14px;"><b>SALARY BREAKDOWN</b></h6>
+          <table style="width:100%; font-size:12px; border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th style="border:1pt solid #000; padding:8px; text-align:left; width:40%;">
+                  <b>Component</b>
+                </th>
+                <th style="border:1pt solid #000; padding:8px; text-align:center; width:30%;">
+                  <b>Contract</b><br/>
+                </th>
+                <th style="border:1pt solid #000; padding:8px; text-align:center; width:30%; ">
+                  <b>Current</b><br/>
+                </th>
+              </tr>
+            </thead>
+  
+            <tbody>
+              <!-- Basic Salary -->
+              <tr>
+                <td style="border:1pt solid #000; padding:6px;"><b>Basic Salary</b></td>
+                <td style="border:1pt solid #000; padding:6px; text-align:right; ">
+                  <span t-esc="doc.salary"/>
+                </td>
+                <td style="border:1pt solid #000; padding:6px; text-align:right;">
+                  <span t-esc="salary['basic']"/>
+                </td>
+              </tr>
+              
+              <!-- Food -->
+              <tr>
+                <td style="border:1pt solid #000; padding:6px;"><b>Food Allowance</b></td>
+                <td style="border:1pt solid #000; padding:6px; text-align:right; ">
+                  <span t-esc="doc.food_allw"/>
+                </td>
+                <td style="border:1pt solid #000; padding:6px; text-align:right;">
+                  <span t-esc="salary['food']"/>
+                </td>
+              </tr>
+
+              <!-- overtime -->
+              <tr>
+                <td style="border:1pt solid #000; padding:6px;"><b>Overtime Pay</b></td>
+                <td style="border:1pt solid #000; padding:6px; text-align:right; ">
+                  <span t-esc="0.0"/>
+                </td>
+                <td style="border:1pt solid #000; padding:6px; text-align:right;">
+                  <span t-esc="salary['overtime']"/>
+                </td>
+              </tr>
+              
+              <tr>
+                <td style="border:1pt solid #000; padding:6px;"><b>LS(LUMPSUM)</b></td>
+                <td style="border:1pt solid #000; padding:6px; text-align:right; ">
+                  <span t-esc="doc.ls_allw"/>
+                </td>
+                <td style="border:1pt solid #000; padding:6px; text-align:right;">
+                  <span t-esc="salary['ls']"/>
+                </td>
+              </tr>
+            </tbody>
+            
+            <tfoot>
+              <tr>
+                <td style="border:1pt solid #000; padding:8px;"><b>TOTAL GROSS SALARY</b></td>
+                <td style="border:1pt solid #000; padding:8px; text-align:right;">
+                  <b><span t-esc="(doc.salary or 0) + (doc.transportation_allw or 0) + (doc.hra_allw or 0) + (doc.food_allw or 0) + (doc.ls_allw or 0) + (doc.prof_allw or 0) + (doc.living_allw or 0) + (doc.social_allw or 0)"/></b>
+                </td>
+                <td style="border:1pt solid #000; padding:8px; text-align:right;">
+                  <b><span t-esc="salary['net']"/></b>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <!-- Gratuity -->
+          <h6 style="margin-top:14px;"><b>GRATUITY</b></h6>
+          <table style="width:100%; font-size:12px; border-collapse:separate; border-spacing:0;">
+            <tr>
+              <td style="border:1pt solid #000; border-bottom:none; padding:6px; width:15%;"><b>Service Days</b></td>
+              <td style="border:1pt solid #000; border-bottom:none; border-left:none; padding:6px; width:18%; text-align:right;"><span t-field="doc.gratuity_days"/></td>
+              <td style="border:1pt solid #000; border-bottom:none; border-left:none; padding:6px; width:15%;"><b>Entitle Days</b></td>
+              <td style="border:1pt solid #000; border-bottom:none; border-left:none; padding:6px; width:18%; text-align:right;"><span t-field="doc.gratuity_entitle_days"/></td>
+              <td style="border:1pt solid #000; border-bottom:none; border-left:none; padding:6px; width:17%;"><b>Leave Balance</b></td>
+              <td style="border:1pt solid #000; border-bottom:none; border-left:none; padding:6px; width:17%; text-align:right;"><span t-field="doc.final_leave_in_cash"/></td>
+            </tr>
+            
+            <tr style="height:8px;">
+              <td colspan="6" style="border-left:1pt solid #000; border-right:1pt solid #000; padding:0;"></td>
+            </tr>
+            
+            <tr>
+              <td style="border:1pt solid #000; border-top:none; padding:6px;" colspan="2"><b>Gratuity Amount</b></td>
+              <td style="border:1pt solid #000; border-top:none; border-left:none; padding:6px; text-align:right;"><b><span t-field="doc.gratuity_amount"/></b></td>
+              <td style="border:1pt solid #000; border-top:none; border-left:none; padding:6px;" colspan="2"><b>Exit Month Salary</b></td>
+              <td style="border:1pt solid #000; border-top:none; border-left:none; padding:6px; text-align:right;"><span t-field="doc.exit_month_net"/></td>
+            </tr>
+          </table>
+
+          <!-- Totals & words -->
+          <table style="width:100%; margin-top:10px; font-size:12px; border-collapse:collapse;">
+            <tr>
+              <td style="padding:6px;">
+                <h6><b>Total Amount Payable:</b> <span t-field="doc.total_payable_amount"/></h6>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:6px;">
+                <h6><b>Amount in words (QR):</b> <b><span t-esc="doc.words or ''"/> Only</b></h6>
+              </td>
+            </tr>
+          </table>
+
+          <!-- Remarks -->
+          <!-- <div style="margin-top:8px;">
+            <span style="font-size:12px;"><b>Remarks:</b></span>
+            <div style="min-height:40px; border:1pt solid #ccc; margin-top:6px;"></div>
+          </div> -->
+
+          <br/>
+          <div>
+            <p style="font-size:14px;">
+              He/She received all his/her dues from the company in time and has no further claims.
+              I hereby agree to the amounts mentioned in this Gratuity Settlement document and accepted the amount in full.
+            </p>
+            <div class="float-left;">
+              <span style="font-size:12px;"><b>Name :</b></span><br/><br/>
+              <span style="font-size:12px;"><b>Signature :</b></span>
+            </div>
+          </div>
+
+          <br/><br/>
+          <table width="100%" class="table-borderless">
+            <thead>
+              <tr>
+                <td style="width:33%" class="text-start"> Prepared by : <br/><br/><b><t t-if="doc.prepared_by"><span t-esc="doc.prepared_by.name"/></t><t t-else=""><span></span></t></b><br/><br/><br/></td>
+                <td style="width:34%" class="text-center"><b></b></td>
+                <td style="width:33%" class="text-end"> Checked by : <br/><br/><b><t t-if="doc.checked_by"><span t-esc="doc.checked_by.name"/></t><t t-else=""><span></span></t></b><br/><br/><br/></td>
+              </tr>
+            </thead>
+          </table>
+
+        </div>
+      </t>
+    </t>
+  </t>
+</template>
+
+<template id="report_employee_gratuity_custom">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="emp_gratuity_settlement.gratuity_report_template"/>
+        </t>
+    </t>
+</template>
+    </data>
+</odoo>

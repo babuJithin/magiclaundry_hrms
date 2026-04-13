@@ -1,0 +1,25 @@
+<odoo>
+    <data>
+        <!-- advance salary rule -->
+        <record id="hr_payslip_rule_advance" model="hr.salary.rule">
+            <field name="code">GA</field>
+            <field name="name">Gratuity Advance </field>
+            <field name="category_id" ref="om_hr_payroll.ALW"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.GA and (inputs.GA.amount)</field>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="sequence" eval="29"/>
+        </record>
+
+        <record id="hr_rule_input_advance" model="hr.rule.input">
+            <field name="code">GA</field>
+            <field name="name">Gratuity Advance</field>
+            <field name="input_id" ref="hr_payslip_rule_advance"/>
+        </record>
+
+    </data>
+</odoo>
+
+
+
+

@@ -1,0 +1,150 @@
+<odoo>
+    <data>
+
+        <!-- Payslip report from view -->
+        <record id="view_generate__missing_payslip_report_form" model="ir.ui.view">
+            <field name="name">payslip.generate.missing.report.form</field>
+            <field name="model">payslip.generate.missing.report</field>
+            <field name="arch" type="xml">
+                <form>
+                    <field name="state" invisible="1"/>
+                    <div >
+                        <field name="name" colspan="4" invisible="1"/>
+                        <field name="report_data" readonly="1" invisible="report_data == False"
+                                string="File" filename="name"  colspan="4"/>
+
+                    </div>
+                    <div>
+                        <group col="4">
+<!--                            <group>-->
+                                 <field name="company_id"/>
+
+<!--                            </group>-->
+                            <field name="department_id" invisible="1"/>
+
+                        </group>
+<!--                            <field name="user_id" invisible="1" />-->
+<!--&lt;!&ndash;                            <field name="emp_type"/>&ndash;&gt;-->
+<!--                            <field name="employee_ids" widget="many2many_tags" options="{'no_create': True}" attrs="{'invisible': [('pick_employees_type','=','pick_employees_batch')]}"/>-->
+<!--                            <field name="pick_employees_type" string ="Pick Employees" widget="radio" />-->
+<!--                            <field name="work_location" invisible="1"-->
+<!--                                                context="{'show_address': 1}"-->
+<!--                                                options='{"always_reload": True, "highlight_first_line": True}'-->
+<!--                            />-->
+<!--                            <field name="department_id" attrs="{'invisible': [('pick_employees_type','!=','pick_employees_batch')]}"/>-->
+
+<!--&lt;!&ndash;                            <field name="pay_arrears" attrs="{'invisible': [('final_settlement','=',True)]}"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <field name="project_id"  widget="many2many_tags"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <field name="leave_settlement" attrs="{'invisible': ['|',('pick_employees_type','=','pick_employees_batch'),('final_settlement','=',True)]}"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <field name="final_settlement" attrs="{'invisible': True}"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                        <field name="leave_date" attrs="{'invisible': [('leave_settlement','=',False)],'required': [('leave_settlement','=',True)]}"/>&ndash;&gt;-->
+<!--                        </group>-->
+                    </div>
+                    <footer >
+
+<!--                        <button string="Print PDF" name="generate_pdf" type="object"-->
+<!--                                class="oe_highlight" />-->
+                        <button string="Print Missing Report" name="get_employee_list" class="oe_highlight" type="object"/>
+
+<!--                        <button string="Print Report" name="print_report" type="object"-->
+<!--                                class="oe_highlight" />-->
+<!--                        <button string="Schedule Payroll Sheet" name="create_payroll_report_action" type="object"-->
+<!--                                class="oe_highlight" />-->
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+
+<!--            <report-->
+<!--                id="report_payslip_xlsx"-->
+<!--                model="hr.payslip"-->
+<!--                string="Payroll Report"-->
+<!--                report_type="xlsx"-->
+<!--                name="navayuga_custom.payslip_report_xlsx"-->
+<!--                file="Payroll Report"-->
+<!--                attachment_use="False"-->
+<!--                menu="False"-->
+<!--            />-->
+
+
+        <!-- Sale Order Report action -->
+        <record id="action_generate_payslip_missing_report" model="ir.actions.act_window">
+            <field name="name">Payroll Missing Reports</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">payslip.generate.missing.report</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_generate__missing_payslip_report_form"/>
+            <field name="target">new</field>
+        </record>
+
+
+
+                           <!--PAYROLL SHEET ACTION-->
+
+<!--         <record id="view_payroll_sheet_action_form" model="ir.ui.view">-->
+<!--            <field name="name">payroll.sheet.action.form</field>-->
+<!--            <field name="model">payroll.sheet.action</field>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <form string="Payroll Sheet">-->
+<!--                         <group>-->
+<!--                             <field name="employee_ids" widget="many2many_tags"/>-->
+<!--                             <field name="date_from"/>-->
+<!--                             <field name="date_to"/>-->
+<!--&lt;!&ndash;                             <field name="emp_type"/>&ndash;&gt;-->
+<!--                             <field name="pick_employees_type"/>-->
+<!--                             <field name="company_id"/>-->
+<!--                            <field name="report_data" readonly="1" attrs="{'invisible':[('report_data','=',False)]}"-->
+<!--                                filename="name"/>-->
+<!--                            <field name="name" invisible="1"/>-->
+<!--                             <field name="created_on"/>-->
+<!--                             <field name="user_id"/>-->
+<!--                        </group>-->
+<!--                </form>-->
+<!--            </field>-->
+<!--        </record>-->
+
+<!--      <record id="view_payroll_sheet_action_tree" model="ir.ui.view">-->
+<!--        <field name="name">payroll.sheet.action.tree</field>-->
+<!--        <field name="model">payroll.sheet.action</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <tree string="Payroll Sheet">-->
+<!--                 <field name="date_from"/>-->
+<!--                 <field name="date_to"/>-->
+<!--&lt;!&ndash;                 <field name="emp_type"/>&ndash;&gt;-->
+<!--                 <field name="pick_employees_type"/>-->
+<!--                <field name="created_on"/>-->
+<!--                <field name="user_id"/>-->
+
+<!--            </tree>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="action_generate_payslip_missing_report" model="ir.actions.act_window">-->
+<!--            <field name="name">Payroll Sheet</field>-->
+<!--            <field name="type">ir.actions.act_window</field>-->
+<!--            <field name="res_model">payroll.sheet.action</field>-->
+<!--           <field name="view_mode">tree,form</field>-->
+<!--        	<field name="help" type="html">-->
+<!--            	<p class="oe_view_nocontent_create">Oops! no records are there..-->
+<!--            	</p>-->
+<!--        	</field>-->
+<!--    </record>-->
+
+<!--    <menuitem id="menu_action_view_payroll_action" name="Payroll" parent="om_hr_payroll.menu_hr_payroll_root"/>-->
+<!--    <menuitem id="menu_action_view_payroll_sheet_action" name="Payroll Sheet"-->
+<!--     parent="menu_action_view_payroll_action"  action="action_view_payroll_sheet_action" sequence="10"/>-->
+<!--        <menuitem id="genenrate_payslip_missing_report_menu"-->
+<!--                  name="Payroll Missing Report"-->
+<!--                  groups="om_hr_payroll.group_hr_payroll_manager"-->
+<!--                  action="action_generate_payslip_missing_report"-->
+<!--                  parent="menu_action_view_payroll_action"-->
+<!--                  sequence="8"-->
+
+<!--        />-->
+
+
+    </data>
+</odoo>

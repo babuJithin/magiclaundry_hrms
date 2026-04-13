@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<odoo>
+
+    <template id="report_employee_resignation_custom_value">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page" style="font-size:12px">
+                    <br/>
+                    <div class="text-center" style="border-bottom:1pt solid black;">
+                        <h5 class="text-center" style="font-weight:bold;text-align:center">EMPLOYEE RESIGNATION FORM</h5>
+                    </div>
+                    <div class="row mt32 mb32"/>
+                    <table width="100%">
+                        <h6><b>Employee Details</b></h6>
+                        <br/>
+                        <tr>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><strong> Name</strong></td>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><div t-field="doc.employee_id"/></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><strong>Department</strong></td>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><div t-field="doc.emp_department"/></td>
+
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><strong>Joined Date</strong></td>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><div t-field="doc.joined_date"/></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><strong>Qatar ID</strong></td>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><div t-field="doc.emp_qatar_id"/></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><strong>Visa No</strong></td>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><div t-field="doc.emp_visa_no"/></td>
+
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><strong>Visa Expiry Date</strong></td>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><div t-field="doc.emp_visa_expiry"/></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><strong>Current Status</strong></td>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><div t-field="doc.emp_current_status"/></td>
+                        </tr>
+                     </table>
+                    <br/>
+                     <div class="row mt32 mb32"/>
+                     <table width="100%">
+                        <h6><b>Resignation Details</b></h6>
+                         <br/>
+                        <tr>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><strong>Resignation Confirmed Date</strong></td>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><div t-field="doc.resign_confirm_date"/></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><strong>Expected Relieving Date</strong></td>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><div t-field="doc.expected_relieving_date"/></td>
+
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><strong>Approved Relieving Date</strong></td>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><div t-field="doc.approved_relieving_date"/></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><strong>Notice Period</strong></td>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><div t-field="doc.notice_period"/></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><strong>Approved By</strong></td>
+                            <td colspan="3" style="border:1pt solid black;padding:6px"><div t-field="doc.approved_by"/></td>
+                        </tr>
+                     </table>
+
+                     <br/><br/><br/><br/><br/><br/>
+
+                    <div style="padding-top:25px;display:inline-block;width:100%;clear: both;">
+                        <div style="display:inline-block;float:left">
+                          <hr style="border: 1px solid black;" width="120px"/>
+                          <p><strong>Signature of Manager</strong></p>
+                        </div>
+                        <div style="display:inline-block;float:right">
+                          <hr style="border: 1px solid black;" width="120px"/>
+                          <p><strong>Signature of Employee</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+<template id="report_employee_resignation_custom">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="employee_resignation.report_employee_resignation_custom_value"/>
+        </t>employee_resignation
+    </t>
+</template>
+</odoo>

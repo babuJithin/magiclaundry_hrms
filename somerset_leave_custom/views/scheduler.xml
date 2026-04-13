@@ -1,0 +1,54 @@
+<odoo>
+    <data>
+              <!-- ANNUAL LEAVE ALLOCATION SCHEULER   -->
+       <record model="ir.cron" id="annual_leave_allocation_scheduler">
+            <field name="name">Annual Leave Allocation</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">months</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+           <field name="model_id" ref="model_hr_leave_allocation"/>
+            <field name="state">code</field>
+            <field name="active" eval="True"/>
+            <field name="code">model.annual_leave_allocation()</field>
+       </record>
+
+            <!--   OTHER LEAVES ALLOCATION SCHEDULER (Sick,Compassion,Maternity etc)     -->
+      <record model="ir.cron" id="timeoff_allocation_scheduler">
+            <field name="name">Time Off Allocation</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="model_id" ref="model_hr_leave_allocation"/>
+            <field name="state">code</field>
+            <field name="active" eval="False"/>
+            <field name="code">model.allocation_scheduler()</field>
+      </record>
+
+        <record id="scheduled_action_correct_scheduler" model="ir.cron">
+            <field name="name">Correct Scheduler Execution</field>
+            <field name="model_id" ref="model_hr_leave_allocation"/>
+            <field name="state">code</field>
+            <field name="interval_number">7</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="code">model.correct_scheduler_execution()</field>
+        </record>
+
+
+<!--&lt;!&ndash;        SCHEDULER FOR EMPLOYEES IN EMOVIS WITH 1 year MONTHLY ACCRUAL and thereafter YEARLY ACCRUAL PLAN&ndash;&gt;-->
+<!--        <record model="ir.cron" id="emovis_employees_annual_leave_allocation">-->
+<!--            <field name="name">Emovis Annual Leave Accrual</field>-->
+<!--            <field name="interval_number">1</field>-->
+<!--            <field name="interval_type">months</field>-->
+<!--            <field name="numbercall">-1</field>-->
+<!--            <field name="doall" eval="False"/>-->
+<!--            <field name="model_id" ref="model_hr_leave_allocation"/>-->
+<!--            <field name="state">code</field>-->
+<!--&lt;!&ndash;            <field name="active" eval="False"/>&ndash;&gt;-->
+<!--            <field name="code">model.emovis_new_join_annual_leave_allocation()</field>-->
+<!--      </record>-->
+    </data>
+</odoo>

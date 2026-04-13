@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_employee_resignation" model="ir.actions.report">
+        <field name="name">Print Employee Resignation Form</field>
+        <field name="model">hr.resignation</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">employee_resignation.report_employee_resignation_custom</field>
+        <field name="print_report_name">'Print Employee Resignation Form'</field>
+        <field name="binding_model_id" ref="model_hr_resignation"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

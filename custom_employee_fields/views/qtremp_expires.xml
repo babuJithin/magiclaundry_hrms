@@ -1,0 +1,153 @@
+<odoo>
+    <data>
+
+        <!-- Qatar ID EXPIRY -->
+        <record id="view_employee_tree_inherited_qatar" model="ir.ui.view">
+            <field name="name">hr_inherited_qatar_tree</field>
+            <field name="model">hr.employee</field>
+            <field name="arch" type="xml">
+                <list decoration-info="qatar_id_expiry == current_date"
+                      decoration-danger="qatar_id_expiry &lt; current_date"
+                      decoration-success="qatar_id_expiry &gt; current_date"
+                      string="Employees Qatar ID Expiry" create="0">
+                    <field name="name"/>
+                    <field name="qatar_id"/>
+                    <field name="qatar_id_expiry"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="open_view_employee_qtr_tree_qatar" model="ir.actions.act_window">
+            <field name="name">QID Expiry</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="view_employee_tree_inherited_qatar"/>
+            <field name="domain">[('qatar_id_expiry','!=',False)]</field>
+        </record>
+
+        <menuitem id="menu_employee_info_notify" name="Employee Info"
+                  parent="hr.menu_hr_root" sequence="23"/>
+        <menuitem name="Employee Expiry Details"
+                  parent="custom_employee_fields.menu_employee_info_notify"
+                  id="employee_expiry_details" sequence="80"/>
+        <menuitem id="menu_employees_qatar_expiry" name="Qatar ID Expiry"
+                  parent="employee_expiry_details"
+                  action="open_view_employee_qtr_tree_qatar" sequence="1"/>
+
+        <!-- PASSPORT EXPIRY -->
+        <record id="view_employee_tree_inherited_passport" model="ir.ui.view">
+            <field name="name">inherited_passport.tree</field>
+            <field name="model">hr.employee</field>
+            <field name="arch" type="xml">
+                <list decoration-info="passport_expiry == current_date"
+                      decoration-danger="passport_expiry &lt; current_date"
+                      decoration-success="passport_expiry &gt; current_date"
+                      string="Employees Passport Expiry" create="0">
+                    <field name="name"/>
+                    <field name="qatar_id"/>
+                    <field name="passport_id"/>
+                    <field name="passport_expiry"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="open_view_employee_tree_passport" model="ir.actions.act_window">
+            <field name="name">Passport Expiry</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="view_employee_tree_inherited_passport"/>
+            <field name="domain">[('passport_expiry','!=',False)]</field>
+        </record>
+
+        <menuitem id="menu_employees_passport_expiry" name="Passport Expiry"
+                  parent="employee_expiry_details"
+                  action="open_view_employee_tree_passport" sequence="2"/>
+
+        <!-- VISA EXPIRY -->
+        <record id="view_employee_tree_inherited_visa" model="ir.ui.view">
+            <field name="name">hr.employee.tree.inherited_visa</field>
+            <field name="model">hr.employee</field>
+            <field name="arch" type="xml">
+                <list decoration-info="visa_expire == current_date"
+                      decoration-danger="visa_expire &lt; current_date"
+                      decoration-success="visa_expire &gt; current_date"
+                      string="Employees Visa Expiry" create="0">
+                    <field name="name"/>
+                    <field name="qatar_id"/>
+                    <field name="visa_no"/>
+                    <field name="visa_expire"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="open_view_employee_tree_visa" model="ir.actions.act_window">
+            <field name="name">Visa Expiry</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="view_employee_tree_inherited_visa"/>
+            <field name="domain">[('visa_expire','!=',False)]</field>
+        </record>
+
+        <menuitem id="menu_employees_visa_expire" name="Visa Expiry"
+                  parent="employee_expiry_details"
+                  action="open_view_employee_tree_visa" sequence="3"/>
+
+        <!-- LICENSE EXPIRY -->
+        <record id="view_employee_tree_inherited_license" model="ir.ui.view">
+            <field name="name">hr.employee.tree.inherited_license</field>
+            <field name="model">hr.employee</field>
+            <field name="arch" type="xml">
+                <list decoration-info="license_expiry == current_date"
+                      decoration-danger="license_expiry &lt; current_date"
+                      decoration-success="license_expiry &gt; current_date"
+                      string="Employees License Expiry" create="0">
+                    <field name="name"/>
+                    <field name="license_no"/>
+                    <field name="license_expiry"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="open_view_employee_tree_license" model="ir.actions.act_window">
+            <field name="name">License Expiry</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="view_employee_tree_inherited_license"/>
+            <field name="domain">[('license_expiry','!=',False)]</field>
+        </record>
+
+        <menuitem id="menu_employees_license_expiry" name="License Expiry"
+                  parent="employee_expiry_details"
+                  action="open_view_employee_tree_license" sequence="4"/>
+
+        <!-- HEALTH CARD EXPIRY -->
+        <record id="view_employee_tree_health_card_tree" model="ir.ui.view">
+            <field name="name">health_card_tree</field>
+            <field name="model">hr.employee</field>
+            <field name="priority">30</field>
+            <field name="arch" type="xml">
+                <list decoration-info="health_card_expiry == current_date"
+                      decoration-danger="health_card_expiry &lt; current_date"
+                      decoration-success="health_card_expiry &gt; current_date"
+                      string="Employees Health Card Expiry" create="0">
+                    <field name="name"/>
+                    <field name="health_card_no"/>
+                    <field name="health_card_expiry"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_open_view_employee_health_card_expiry" model="ir.actions.act_window">
+            <field name="name">Health Card Expiry</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="view_employee_tree_health_card_tree"/>
+            <field name="domain">[('health_card_expiry','!=',False)]</field>
+        </record>
+
+        <menuitem id="menu_employees_health_card_expiry" name="Health Card Expiry"
+                  parent="employee_expiry_details"
+                  action="action_open_view_employee_health_card_expiry" sequence="5"/>
+
+    </data>
+</odoo>

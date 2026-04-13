@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_forecast_leave_confirm_wizard,access.forecast.leave.confirm.wizard,model_forecast_leave_confirm_wizard,base.group_user,1,1,1,1
+access_leave_allocation_cron_log,access.leave.allocation.cron.log,model_leave_allocation_cron_log,base.group_user,1,1,1,1

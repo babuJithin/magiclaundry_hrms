@@ -1,0 +1,142 @@
+
+
+<odoo>
+    <data>
+        <record id="custom_qatar_form_view" model="ir.ui.view">
+            <field name="name">employee.qatar.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/sheet" position="before">
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </xpath>
+                <xpath expr="//field[@name='mobile_phone']" position="before">
+                    <field name="emp_id"/>
+                </xpath>
+                <xpath expr="//field[@name='passport_id']" position="after">
+                    <field name="passport_expiry" string="Passport Expiry"></field>
+                    <field name="driving_license"/>
+                    <field name="license_no" invisible="driving_license == False"/>
+                    <field name="license_expiry" invisible="driving_license == False"/>
+                    <!--                    <field name="date_of_landing" string="Date of Arrival"></field>-->
+                    <field name="qatar_id" string="Qatar ID"></field>
+                    <field name="qatar_id_expiry" string="Qatar ID Expiry"></field>
+                    <!--                    <field name="transfr_typ" string="Transfer Type"/>-->
+
+                </xpath>
+                <xpath expr="//page[@name='hr_settings']/group/group[1]" position="inside">
+                    <field name="joining_date"/>
+                    <field name="category_id"/>
+                </xpath>
+                <xpath expr="//field[@name='identification_id']" position="after">
+                    <field name="sponsor" string="Sponsor"></field>
+                </xpath>
+                <xpath expr="//notebook/page[@name='personal_information']" position="after">
+                    <page name='wps' string="WPS">
+                        <group>
+                            <group string="WPS">
+                                <field name="bank_acc_no" string="Bank Account Number"></field>
+                                <field name="bank" string="Bank"></field>
+                                <field name="transfr_typ"/>
+
+                            </group>
+                        </group>
+
+                    </page>
+
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="view_res_partner_bank_form_inherit" model="ir.ui.view">
+            <field name="name">res.partner.bank.form.inherit</field>
+            <field name="model">res.partner.bank</field>
+            <field name="inherit_id" ref="base.view_partner_bank_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='currency_id']" position="after">
+                    <field name="iban_no"/>
+                    <field name="swift_code"/>
+                    <field name="home_branch"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_employee_tree_inherit" model="ir.ui.view">
+            <field name="name">hr.view_employee_tree.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="state"/>
+                </xpath>
+            </field>
+        </record>
+
+
+        <!-- Extend Tree View to Display Department -->
+
+        <record id="view_employee_filter_inherit" model="ir.ui.view">
+            <field name="name">hr.employee.filter.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <field name="emp_id" string="Employee Number"/>
+
+                </xpath>
+            </field>
+        </record>
+        <record id="view_employee_filter_inherit" model="ir.ui.view">
+            <field name="name">hr.employee.filter.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <!-- Search field -->
+                    <field name="emp_id" string="Employee Number"/>
+
+                    <!-- Filter to show employees with emp_id -->
+                    <filter string="Employee Number" name="emp_id_filter" domain="[('emp_id', '!=', False)]"/>
+
+                    <!-- Optional: Group by Employee Number -->
+                    <filter string="Group by Employee Number" name="group_by_emp_id" context="{'group_by': 'emp_id'}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_employee_tree_inherit" model="ir.ui.view">
+            <field name="name">hr.employee.tree.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="attributes">
+                    <attribute name="default_order">emp_id asc</attribute>
+                </xpath>
+                 <xpath expr="//list/field[@name='name']" position="after">
+                         <field name="emp_id"/>
+                 </xpath>
+            </field>
+        </record>
+
+
+        <!-- <record id="hr_contract_form_inherit_view" model="ir.ui.view">
+            <field name="name">hr.contract.view.form.inherit</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//group[@name='allowances']" position="inside">
+                    <label for="ls"/>
+                    <div class="o_row">
+                        <field name="ls" string="LS"/>
+                        <span>/ month</span>
+                    </div>
+                </xpath>
+                 <xpath expr="//field[@name='contract_type_id']" position="after">
+                     <field name="annual_leave_days"/></xpath>
+            </field>
+        </record> -->
+
+    </data>
+</odoo>

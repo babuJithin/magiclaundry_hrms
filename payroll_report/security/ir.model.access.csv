@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_payslip_generate_report,access.payslip.generate.report,model_payslip_generate_report,base.group_user,1,1,1,1
+access_payslip_generate_missing_report,access.payslip.generate.missing.report,model_payslip_generate_missing_report,base.group_user,1,1,1,1
+access_payroll_sheet_action,access.payroll.sheet.action.report,model_payroll_sheet_action,base.group_user,1,1,1,1

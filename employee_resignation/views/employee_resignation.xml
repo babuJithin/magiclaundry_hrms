@@ -1,0 +1,140 @@
+<odoo>
+  <data>
+
+    <record id="employee_resignation_tree" model="ir.ui.view">
+            <field name="name">hr.resignation.tree</field>
+            <field name="model">hr.resignation</field>
+            <field name="priority" eval="8" />
+            <field name="arch" type="xml">
+                <list string="Employee Resignation">
+                    <field name="employee_id"/>
+                    <field name="emp_department"/>
+                    <field name="joined_date"/>
+                    <field name="expected_relieving_date"/>
+                    <field name="approved_relieving_date"/>
+                    <field name="notice_period"/>
+                </list>
+            </field>
+        </record>
+     <record id="employee_resignation_form" model="ir.ui.view">
+    <field name="name">hr.resignation.form</field>
+    <field name="model">hr.resignation</field>
+    <field name="priority" eval="8"/>
+    <field name="arch" type="xml">
+        <form string="Employee Resignation">
+            <header>
+                <!-- Visible only in draft -->
+                <button string="Confirm"
+                        type="object"
+                        name="confirm_resignation"
+                        class="oe_highlight"
+                        invisible="state not in ('draft')"
+                        />
+                <!-- Visible in draft, approved, confirm -->
+                <button string="Cancel"
+                        type="object"
+                        name="cancel_resignation"
+                        invisible="state not in ('draft','approved','confirm')"
+                       />
+                <!-- Visible only in confirm, keep group restriction -->
+                <button string="Approve"
+                        type="object"
+                        name="approve_resignation"
+                        invisible="state not in ('confirm')"
+                       />
+                <!-- Visible only in cancel (matches your original 'states="cancel"') -->
+                <button string="Reject"
+                        type="object"
+                        name="reject_resignation"
+                        invisible="state not in ('cancel')"
+                        />
+                <field name="state" widget="statusbar" statusbar_visible="draft,confirm,approved,cancel,rejected"/>
+            </header>
+
+            <sheet>
+                <div class="oe_title">
+                    <h1>
+                        <field name="name" readonly="1"/>
+                    </h1>
+                </div>
+
+                <group>
+                    <group>
+                        <field name="employee_id" options="{'no_create': true}"/>
+                        <field name="approved_by" invisible="1"/>
+                        <field name="expected_relieving_date"/>
+
+                        <!-- Editable only in confirm/approved -->
+                        <field name="resign_confirm_date"
+                               modifiers="{'readonly': [('state','not in',['confirm','approved'])]}"/>
+                        <field name="approved_relieving_date"
+                               modifiers="{'readonly': [('state','not in',['confirm','approved'])]}"/>
+                        <field name="notice_period"
+                               modifiers="{'readonly': [('state','not in',['confirm','approved'])]}"/>
+                    </group>
+
+                    <group>
+                        <!-- Was attrs invisible by employee_id; move to modifiers -->
+                        <field name="emp_department"
+                               readonly="1" force_save="1"
+                               modifiers="{'invisible': [('employee_id','=',False)]}"/>
+                        <field name="joined_date"
+                               readonly="1" force_save="1"
+                               modifiers="{'invisible': [('employee_id','=',False)]}"/>
+                        <field name="emp_qatar_id"
+                               readonly="1" force_save="1"
+                               modifiers="{'invisible': [('employee_id','=',False)]}"/>
+                        <field name="emp_visa_no"
+                               readonly="1" force_save="1"
+                               modifiers="{'invisible': [('employee_id','=',False)]}"/>
+                        <field name="emp_visa_expiry"
+                               readonly="1" force_save="1"
+                               modifiers="{'invisible': [('employee_id','=',False)]}"/>
+                        <field name="emp_current_status"
+                               readonly="1" force_save="1"
+                               modifiers="{'invisible': [('employee_id','=',False)]}"/>
+                        <field name="remarks" placeholder="Remarks"/>
+                                        <field name="reason" string="Reason"/>
+                    </group>
+                </group>
+
+            </sheet>
+
+<!--            <div class="oe_chatter">-->
+<!--                <field name="message_follower_ids" widget="mail_followers"/>-->
+<!--                <field name="message_ids" widget="mail_thread"/>-->
+<!--            </div>-->
+        </form>
+    </field>
+</record>
+
+      <record id="action_view_employee_resignation" model="ir.actions.act_window">
+            <field name="name">Employee Resignation</field>
+            <field name="res_model">hr.resignation</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('state', 'in', ('draft', 'confirm'))]</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Create a New Record !
+                </p>
+            </field>
+     </record>
+
+      <record  model="ir.ui.view" id="search_resignation_employee_view">
+            <field name="name">hr.resignation.search</field>
+            <field name="model">hr.resignation</field>
+            <field name="arch" type="xml">
+                <search string="Search Alias">
+                    <separator/>
+                     <field name="employee_id" string="Employee" filter_domain="['|',('employee_id.emp_id','ilike',self),('employee_id.name','ilike',self)]" />
+                     <field name="employee_id" string="Employee Number" filter_domain="[('employee_id.emp_id','ilike',self)]" />
+                </search>
+            </field>
+    </record>
+
+    <menuitem id="employee_resignation" parent = "hr.menu_hr_root" name="Resignation"
+                   sequence="29"/>
+    <menuitem id="employee_resignation_request" parent="employee_resignation" name="Resignation Request"
+              action="employee_resignation.action_view_employee_resignation" sequence="4"/>
+  </data>
+</odoo>

@@ -1,0 +1,39 @@
+<odoo>
+  <data>
+
+
+
+      <record model="ir.ui.view" id="employee_gratuity_advance_view">
+            <field name="name">employee_gratuity_advance_vw</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/sheet/notebook/page[@name='public']/div/div/group[4]" position="after">
+
+                        <group string="Gratuity Advance"/>
+
+                          <field name="gratuity_line_ids" readonly="1">
+
+                            <tree string="Gratuity Advance" editable="bottom">
+                                <field name="date"/>
+                                <field name="description"/>
+                                <field name="amount" string="Amount" sum="Total Gratuity Amount Paid"/>
+                            </tree>
+
+                            <form string="Gratuity Advance">
+                                <group col="4">
+                                <field name="date"/>
+                                <field name="description"/>
+                                <field name="amount"/>
+                                </group>
+                            </form>
+                         </field>
+
+                </xpath>
+            </field>
+      </record>
+
+
+
+  </data>
+</odoo>

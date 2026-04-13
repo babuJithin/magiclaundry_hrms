@@ -1,0 +1,69 @@
+<odoo>
+  <data>
+
+     <record model="ir.ui.view" id="end_of_service_gratuity_view">
+            <field name="name">end_of_service_gratuity_vw</field>
+            <field name="model">hr.gratuity</field>
+            <field name="inherit_id" ref="employee_gratuity_form"/>
+            <field name="arch" type="xml">
+                     <xpath expr="//field[@name='allowance']" position="after">
+                         <br/>
+                            <field name="ticket_allowance" attrs="{'readonly': [('state','in',['validate','approve','cancel'])]}"/>
+                            <field name="overtime_allowance" attrs="{'readonly': [('state','in',['validate','approve','cancel'])]}"/>
+                            <field name="other_allowance" attrs="{'readonly': [('state','in',['validate','approve','cancel'])]}"/>
+                            <field name="final_leave_in_cash" attrs="{'readonly': [('state','in',['validate','approve','cancel'])]}"/>
+                            <field name="comments" />
+
+
+                     </xpath>
+
+                <xpath expr="//field[@name='last_month_salary']" position="before">
+                    <br/>
+                            <field name="current_no_of_leaves" force_save="1"/>
+                            <field name="current_leave_amount" force_save="1"/>
+
+                     </xpath>
+            </field>
+      </record>
+
+<!--      <record model="ir.ui.view" id="leave_type_encashable_view">-->
+<!--            <field name="name">leave_type_encashable_vw</field>-->
+<!--            <field name="model">hr.leave.type</field>-->
+<!--            <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                     <xpath expr="//field[@name='active']" position="after">-->
+<!--                             <field name="encashable" />-->
+<!--                     </xpath>-->
+<!--            </field>-->
+<!--      </record>-->
+
+<!--      <record model="ir.ui.view" id="salary_amount_calc">-->
+<!--            <field name="name">salary_amount</field>-->
+<!--            <field name="model">hr.payslip</field>-->
+<!--            <field name="inherit_id" ref="om_hr_payroll.view_hr_payslip_tree"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                     <xpath expr="//field[@name='date_to']" position="after">-->
+<!--                             <field name="sal_amount" />-->
+<!--                     </xpath>-->
+<!--            </field>-->
+<!--      </record>-->
+
+
+      <record model="ir.ui.view" id="gratuity_settlement_date_field">
+            <field name="name">gratuity settlement date</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+<!--                     <xpath expr="//field[@name='tz']" position="after">-->
+                <xpath expr="//form/sheet/notebook/page[@name='public']/div/div/group[4]" position="after">
+                      <group string="Settlement">
+                             <field name="gratuity_settlement_date" />
+                      </group>
+                     </xpath>
+            </field>
+      </record>
+
+
+
+  </data>
+</odoo>

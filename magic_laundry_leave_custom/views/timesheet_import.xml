@@ -1,0 +1,49 @@
+<odoo>
+      <data>
+    <record id="timesheet_import_view" model="ir.ui.view">
+        <field name="name">Import Timesheet</field>
+        <field name="model">timesheet.import</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <form string="Timesheet Import">
+                <!--                   <p>-->
+                <!--                          Import Overtime details-->
+                <!--                        </p>-->
+                <group>
+                    <group>
+                        <field name="excel_file"/>
+                    </group>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="employee_category_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <footer>
+
+                    <button name="import_excel" string="Import"
+                            type="object" class="oe_highlight"/>
+                    <button name="export_timesheet_template" string="Export Template"
+                            type="object" class="oe_highlight"/>
+
+                    <button string="Cancel" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_timesheet_import" model="ir.actions.act_window">
+        <field name="name">Timesheet Import</field>
+        <field name="res_model">timesheet.import</field>
+        <field name="type">ir.actions.act_window</field>
+        <!-- <field name="view_type">form</field> -->
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="timesheet_import_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_timesheet_import" name="Timesheet Import" action="action_timesheet_import"
+              parent="hr_timesheet.menu_hr_time_tracking" sequence="30"/>
+
+
+  </data>
+</odoo>

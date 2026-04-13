@@ -1,0 +1,181 @@
+<odoo>
+  <data>
+    <record id="watad_custom_form_view" model="ir.ui.view">
+            <field name="name">hr_employee_watad_custom</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form" />
+            <field name="arch" type="xml">
+
+                    <xpath expr="//page[@name='hr_settings']/group/group[1]" position="inside">
+<!--                                   "//field[@name='user_id']" position="after">-->
+<!--                    <xpath expr="//field[@name='user_id']" position="after">-->
+<!--                    <field name="user_id" position="after">-->
+                        <field name ="rejoining_status"/>
+
+<!--                    </field>-->
+<!--                    <field name ="rejoining_date" />-->
+<!--                     <div id="number_of_days_group">-->
+<!--                          <label for="extended_leave" string="Extended Leave Duration "/>-->
+<!--                     </div>-->
+<!--                    <div id="number_of_days">-->
+<!--                        <field name="extended_leave" class="oe_inline"/> days-->
+<!--                     </div>-->
+                    </xpath>
+            </field>
+    </record>
+
+
+
+         <!--Rejoin Tree view-->
+    <record id="hr_rejoin_tree_view" model="ir.ui.view">
+        <field name="name">hr.rejoin.tree</field>
+        <field name="model">employee.rejoin</field>
+        <field name="arch" type="xml">
+            <list string="Employee Rejoin">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="effective_date"/>
+                <field name="state"/>
+                <field name="leave_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+<!--      Rejoin Confirm Wizard-->
+      <record id="view_rejoin_confirm_wizard" model="ir.ui.view">
+            <field name="name">Confirm</field>
+            <field name="model">rejoin.confirm.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Confirm Rejoin">
+                    <group>
+                        <field name="rejoin_id" readonly="True" invisible="True"/>
+                        <p>
+                          Are you sure want to update the timesheet for the employee with given Rejoining Date ?
+                        </p>
+
+                    </group>
+                    <footer>
+                        <button name="confirm"  string="Confirm" type="object" class="oe_highlight"/>
+                        or
+                        <button name="cancel" type="object" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+      </record>
+      <record id="action_rejoin_confirm_wizard" model="ir.actions.act_window">
+            <field name="name">Confirm Rejoin</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">rejoin.confirm.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_rejoin_confirm_wizard"/>
+            <field name="target">new</field>
+      </record>
+
+
+
+      <!--Rejoin Form view-->
+    <record id="hr_rejoin_form_view" model="ir.ui.view">
+        <field name="name">hr.rejoin.form</field>
+        <field name="model">employee.rejoin</field>
+        <field name="arch" type="xml">
+            <form string="Employee Rejoin">
+                <header>
+                    <button name="state_activate" type="object" string="Activate" invisible="state != 'process'" class="oe_highlight"  groups="rejoining_management.emp_rejoining_group_officer"/>
+                     <button name="action_cancel" type="object" string="Cancel" invisible="state not in ['process', 'process']"  />
+                     <button name="action_draft" type="object" string="Make as draft" invisible="state != 'cancel'" />
+                     <button name="action_done" type="object" string="Mark as done" invisible="state != 'process'" />
+                    <!--states="" class="oe_highlight" groups="rejoining_management.emp_rejoining_group_officer"/>&ndash;&gt;-->
+                    <field name="state" widget="statusbar" statusbar_visible="process,done,cancel" />
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group col="4">
+                        <field name="employee_id" options="{'no_create': True}"  readonly="state in ['approve']"/>
+<!--                        <field name="contract_id"  attrs="{'readonly':[('state','=','approve')]}"/>-->
+                        <field name="leave_id" domain="[('employee_id', '=', employee_id),('state','=','validate')]" force_save="1" options="{'no_quick_create': True, 'no_create_edit': True, 'no_open': True}" readonly="0"/>
+                        <field name="effective_date"/>
+                    </group>
+                </sheet>
+                <chatter></chatter>
+            </form>
+        </field>
+    </record>
+
+
+
+
+      <record id="action_rejoin_management" model="ir.actions.act_window">
+        <field name="name">Employee Rejoin</field>
+        <field name="res_model">employee.rejoin</field>
+        <field name="view_mode">list,form</field>
+<!--        <field name="context">{'search_default_myloan': 1}</field>-->
+<!--        <field name="search_view_id" ref="view_loan_request_search_form"/>-->
+         <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Click to create a new Rejoin Record.
+            </p>
+<!--             <p>-->
+<!--                Use this menu to create deduction requests.-->
+<!--            </p>-->
+        </field>
+    </record>
+
+      <record id="ir_seq_hr_rejoin" model="ir.sequence">
+			<field name="name">Employee Rejoin</field>
+			<field name="code">hr.rejoin.seq</field>
+			<field name="prefix">RJ/</field>
+			<field name="padding">4</field>
+			<field name="number_increment">1</field>
+<!--			<field name="number_next_actual">1</field>-->
+			<field name="implementation">standard</field>
+		</record>
+
+      <record  model="ir.ui.view" id="search_rejoin_employee_view">
+            <field name="name">employee.rejoin.search</field>
+            <field name="model">employee.rejoin</field>
+            <field name="arch" type="xml">
+                <search string="Search Alias">
+                    <separator/>
+                     <field name="employee_id" string="Employee" filter_domain="['|',('employee_id.emp_id','ilike',self),('employee_id.name','ilike',self)]" />
+                     <field name="employee_id" string="Employee Number" filter_domain="[('employee_id.emp_id','ilike',self)]" />
+
+                </search>
+            </field>
+    </record>
+
+      <record model="ir.ui.view" id="hr_leave_custom_emp_rejoin">
+                <field name="name">hr_leave_form_custom_rejoin</field>
+                <field name="model">hr.leave</field>
+                <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+                <field name="arch" type="xml">
+                   <xpath expr="//field[@name='name']" position="after">
+                        <field name="date_of_resumption"/>
+                       <field name="destination"/>
+<!--                        attrs="{'invisible': [('holiday_status_id.name','!=','Annual')]}"-->
+                   </xpath>
+                </field>
+      </record>
+
+      <menuitem id="main_menu_employee_rejoin" name="Employee Rejoin"  parent="hr.menu_hr_root"  sequence="6"/>
+      <menuitem id="employee_rejoin" name="Employee Rejoining" action="action_rejoin_management" parent="rejoining_management.main_menu_employee_rejoin"  sequence="1"/>
+
+
+
+      <record model="ir.cron" id="employee_rejoin_status_reminder">
+        <field name="name">Employee Rejoining Status Schedule</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+       <field name="model_id" ref="model_hr_employee"/>
+        <field name="state">code</field>
+        <field name="code">model.employee_rejoin_status_scheduler()</field>
+    </record>
+
+  </data>
+</odoo>

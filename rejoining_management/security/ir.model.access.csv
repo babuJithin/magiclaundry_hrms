@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_employee_rejoin,access.employee.rejoin,model_employee_rejoin,base.group_user,1,1,1,1
+access_rejoin_confirm_wizard,access.rejoin.confirm.wizard.report,model_rejoin_confirm_wizard,base.group_user,1,1,1,1
+access_eemployee_rejoin_history,access.employee.rejoin.history,model_employee_rejoin_history,base.group_user,1,1,1,1

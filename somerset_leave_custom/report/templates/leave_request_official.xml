@@ -1,0 +1,309 @@
+<odoo>
+
+        <template id="somerset_leave_request_form_management">
+            <t t-call="somerset_leave_custom.leave_form_c_layout">
+                <div class="page">
+                    <div class="row">
+                        <div class="col-3">
+                            <table>
+                                <tr>
+                                    <td style="padding:0px;border:1pt solid black;">
+                                        <center>
+                                            <img style="width: 120pt; height:128pt;"   t-attf-src="data:image/*;base64,{{doc.employee_id.image_1920}}" />
+                                        </center>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-9">
+                            <table  style="font-size:14px;" width="100%">
+                                <tr>
+                                    <td style="width:25%;border:1pt solid black;padding:6px"><strong>Employee Number:</strong></td>
+                                    <td style="width:50%;border:1pt solid black;padding:6px"><t t-esc="doc.employee_id.emp_id"></t></td>
+                                </tr>
+                                <tr>
+                                    <td style="width:25%;border:1pt solid black;padding:6px"><strong>Employee Name:</strong></td>
+                                    <td style="width:50%;border:1pt solid black;padding:6px"><t t-esc="doc.employee_id.name"></t></td>
+                                </tr>
+                                <tr>
+                                    <td style="width:25%;border:1pt solid black;padding:6px"><strong>Position:</strong></td>
+                                    <td style="width:50%;border:1pt solid black;padding:6px"><t t-esc="doc.employee_id.job_id.name"></t></td>
+                                </tr>
+                                <tr>
+                                    <td style="width:25%;border:1pt solid black;padding:6px"><strong>Location:</strong></td>
+                                    <td style="width:50%;border:1pt solid black;padding:6px"><t t-esc="doc.employee_id.work_location_id.name"></t></td>
+                                </tr>
+                                <tr>
+                                    <td style="width:25%;border:1pt solid black;padding:6px"><strong>Nationality:</strong></td>
+                                    <td style="width:50%;border:1pt solid black;padding:6px"><t t-esc="doc.employee_id.country_id.name"></t></td>
+                                </tr>
+                                <tr>
+                                    <td style="width:25%;border:1pt solid black;padding:6px"><strong>Date of Joining:</strong></td>
+                                    <td style="width:50%;border:1pt solid black;padding:6px"><t t-esc="doc.employee_id.joining_date and doc.employee_id.joining_date.strftime('%d-%m-%Y, %a') or ''"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="width:25%;border:1pt solid black;padding:6px"><strong>Contact:</strong></td>
+                                    <td style="width:75%;border:1pt solid black;padding:6px">
+                                        <t t-if="doc.employee_id.private_email"> 
+                                           Email : &amp;nbsp;<t t-esc="doc.employee_id.private_email" />
+                                        </t>
+                                        <br/>
+                                        <t t-if="doc.employee_id.private_phone">
+                                            TEL : &amp;nbsp;<t t-esc="doc.employee_id.private_phone"/>  
+                                        </t>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <br/>
+                    <br/>
+
+                    <t t-set="leave_recs" t-value="(doc)"/>
+                       <t t-if="doc.attach_leave_ids">
+                           <t t-set="leave_recs" t-value="leave_recs + doc.attach_leave_ids"/>
+                       </t>
+                    <table style="font-size:14px;" width="100%">
+                        <thead>
+                            <tr>
+                                <th colspan="4" style="padding:12px;background-color:#b5d4de;width:100%" name="leave_info" class="text-start"><b>PART 1 - LEAVE DETAILS</b></th>
+                            </tr>
+                        </thead>
+                        <tr height="50pt">
+                            <td style="width:24%;padding:12px;color:red;" class="text-start"><b>TYPE OF LEAVE:</b></td>
+                            <td style="width:26%;padding:12px;" class="text-start"><t t-esc="doc.holiday_status_id.name"></t> <t t-if="doc.attach_leave_ids"><t t-foreach="leave_recs.sorted(key=lambda lvsrt: lvsrt.holiday_status_id.name)" t-as="lv"><t t-if="lv.holiday_status_id.code != doc.holiday_status_id.code">,<t t-esc="lv.holiday_status_id.name"/></t></t></t></td>
+                            <td style="width:24%;padding:12px;color:red;" class="text-start"><b>NO. OF LEAVE <br/> DAYS REQUESTED:</b></td>
+                            <td style="width:26%;padding:12px;" class="text-start">
+<!--                                                                                        <t t-if="doc.casual_leave_id">-->
+<!--                                                                                            <t t-esc="doc.number_of_days + doc.casual_leave_id.number_of_days"></t>-->
+<!--                                                                                        </t>-->
+<!--                                                                                        <t t-else="">-->
+<!--                                                                                                <t t-esc="doc.number_of_days"></t>-->
+<!--                                                                                        </t>-->
+                                                                                            <t t-esc="sum(leave_recs.mapped('number_of_days'))"></t>
+                            </td>
+                        </tr>
+                        <tr height="50pt">
+                            <td style="width:24%;padding:12px;color:red;" class="text-start"><b>Leave From:</b></td>
+                            <td style="width:26%;padding:12px;" class="text-start">
+<!--                                                                                   <t t-if="doc.casual_leave_id">-->
+<!--                                                                                        <t t-if="doc.casual_leave_id.request_date_from &lt; doc.request_date_from">-->
+<!--                                                                                            <t t-esc="doc.casual_leave_id.request_date_from.strftime('%d-%m-%Y, %a')"></t>-->
+<!--                                                                                        </t>-->
+<!--                                                                                        <t t-else="">-->
+<!--                                                                                            <t t-esc="doc.request_date_from.strftime('%d-%m-%Y, %a')"></t>-->
+<!--                                                                                        </t>-->
+<!--                                                                                   </t>-->
+<!--                                                                                   <t t-else="">-->
+<!--                                                                                     <t t-esc="doc.request_date_from.strftime('%d-%m-%Y, %a')"></t>-->
+<!--                                                                                   </t>-->
+                                                                                        <t t-esc="min(leave_recs.mapped('request_date_from')).strftime('%d-%m-%Y, %a')"/>
+                            </td>
+                            <td style="width:24%;padding:12px;color:red;" class="text-start"><b>Leave To:</b></td>
+                            <td style="width:26%;padding:12px;" class="text-start">
+<!--                                                                                    <t t-if="doc.casual_leave_id">-->
+<!--                                                                                        <t t-if="doc.casual_leave_id.request_date_to &gt; doc.request_date_to">-->
+<!--                                                                                            <t t-esc="doc.casual_leave_id.request_date_to.strftime('%d-%m-%Y, %a')"></t>-->
+<!--                                                                                        </t>-->
+<!--                                                                                        <t t-else="">-->
+<!--                                                                                            <t t-esc="doc.request_date_to.strftime('%d-%m-%Y, %a')"></t>-->
+<!--                                                                                        </t>-->
+<!--                                                                                   </t>-->
+<!--                                                                                   <t t-else="">-->
+<!--                                                                                     <t t-esc="doc.request_date_to.strftime('%d-%m-%Y, %a')"></t>-->
+<!--                                                                                   </t>-->
+                                                                                        <t t-esc="max(leave_recs.mapped('request_date_to')).strftime('%d-%m-%Y, %a')"/>
+                            </td>
+                        </tr>
+                        <tr height="50pt">
+                            <td style="width:24%;padding:12px;" class="text-start"> <span> </span></td>
+                            <td style="width:26%;padding:12px;" class="text-start"><span> </span> </td>
+                            <td style="width:24%;padding:12px;" class="text-start"><span> </span></td>
+                            <td style="width:26%;padding:12px;" class="text-start"> <span> </span></td>
+                        </tr>
+                    </table>
+
+                    <table style="font-size:14px;" width="100%">
+                        <thead>
+                            <tr>
+                                <th colspan="4" style="padding:12px;background-color:#b5d4de;width:100%" name="leave_history_info" class="text-start"><b>PART 2 - LEAVE HISTORY</b></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="width:23%;padding:6px;font-size:14px;color:red" class="text-start"><b>Days Completed from Last Annual Leave: </b></td>
+                                <td style="width:16%;padding:6px;font-size:14px" class="text-start"> <t t-esc="custom_datas[doc]['no_of_days']"/></td>
+                                <td style="width:25%;padding:6px;font-size:14px;color:red" class="text-start"><b>Years of Employment as on Vacation Date:  </b></td>
+                                <td style="width:36%;padding:6px;font-size:14px" class="text-start"><t t-esc="doc.employee_id.year_of_service"></t> Years </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <table style="font-size:14px;" width="100%">
+                           <t t-set="leave_history" t-value="custom_datas[doc]['leave_history']"/>
+                           <t t-if="leave_history"><t t-set="leave_history_length" t-value="len(leave_history)"/></t>
+
+                            <tr>
+                                <td style="width:16%;padding:6px;" class="text-center"><b>Leave From: </b></td>
+                                <td style="width:16%;padding:6px;" class="text-center"><b>Leave To: </b></td>
+                                <td style="width:16%;padding:6px;" class="text-center"><b>No. of Days  </b></td>
+                                <td style="width:16%;padding:6px;" class="text-center"><b>Resumption date:</b></td>
+                                <td style="width:16%;padding:6px;" class="text-center"><b>Type of Leave</b></td>
+                                <td style="width:20%;padding:6px;" class="text-center"><b> Air Ticket:</b></td>
+                            </tr>
+                            <tr>
+                                <t t-if="leave_history and leave_history_length &gt;=1">
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span t-esc="leave_history[0].leave_from.strftime('%d-%m-%Y, %a')"></span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span t-esc="leave_history[0].leave_to.strftime('%d-%m-%Y, %a')"></span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span t-esc="leave_history[0].no_of_days"></span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span t-esc="leave_history[0].resumption_date.strftime('%d-%m-%Y, %a')"></span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span t-esc="leave_history[0].leave_type.name"></span></td>
+                                    <td style="width:20%;padding:3px;font-size:13px" class="text-center"><span t-esc="leave_history[0].air_ticket"></span></td>
+                                </t>
+                                <t t-else="">
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span>&amp;nbsp; </span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span>&amp;nbsp; </span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span>&amp;nbsp; </span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span>&amp;nbsp; </span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span>&amp;nbsp; </span></td>
+                                    <td style="width:20%;padding:3px;font-size:13px" class="text-center"><span>&amp;nbsp; </span></td>
+                                </t>
+                            </tr>
+                            <tr>
+                                <t t-if="leave_history and leave_history_length &gt;=2">
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span t-esc="leave_history[1].leave_from.strftime('%d-%m-%Y, %a')"></span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span t-esc="leave_history[1].leave_to.strftime('%d-%m-%Y, %a')"></span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span t-esc="leave_history[1].no_of_days"></span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span t-esc="leave_history[1].resumption_date.strftime('%d-%m-%Y, %a')"></span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span t-esc="leave_history[1].leave_type.name"></span></td>
+                                    <td style="width:20%;padding:3px;font-size:13px" class="text-center"><span t-esc="leave_history[1].air_ticket"></span></td>
+                                </t>
+                                <t t-else="">
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span>&amp;nbsp; </span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span>&amp;nbsp; </span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span>&amp;nbsp; </span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span>&amp;nbsp; </span></td>
+                                    <td style="width:16%;padding:3px;font-size:13px" class="text-center"><span>&amp;nbsp; </span></td>
+                                    <td style="width:20%;padding:3px;font-size:13px" class="text-center"><span>&amp;nbsp; </span></td>
+                                </t>
+                            </tr>
+                    </table>
+
+                    <br/>
+                    <br/>
+
+                    <table style="font-size:14px;;page-break-inside:avoid;" width="100%">
+                            <thead>
+                                <tr>
+                                    <th colspan="3" style="padding:10px;background-color:#b5d4de;width:100%" name="management_info" class="text-center"><b>MANAGEMENT APPROVAL</b></th>
+                                </tr>
+                            </thead>
+                            <tr>
+                                <td style="width:30%;padding:8px;font-size:13px;border-bottom:1px solid black;">
+                                    <br/>
+                                    <br/>
+                                    <br/>
+                                    <div class="text-center">
+                                        <br/>
+                                        <span><b><b></b></b></span><br/>
+                                        <span style="font-size:13px"><b><b>HR Manager</b></b></span>
+                                    </div>
+                                </td>
+                                <td style="width:40%;padding:8px;font-size:13px;border-bottom:1px solid black;">
+                                    <br/>
+                                    <br/>
+                                    <br/>
+                                    <div class="text-center">
+                                        <br/>
+                                        <span><b><b></b></b></span><br/>
+                                        <span style="font-size:13px"><b><b>Operation Manager</b></b></span>
+                                    </div>
+                                </td>
+                                <td style="width:30%;padding:8px;font-size:13px;border-bottom:1px solid black;">
+                                    <br/>
+                                    <br/>
+                                    <br/>
+                                    <div class="text-center">
+                                        <br/>
+                                        <span><b><b></b></b></span><br/>
+                                        <span style="font-size:13px"><b><b>General Manager</b></b></span>
+                                    </div>
+                                </td>
+                            </tr>
+                       </table>
+                </div>
+            </t>
+        </template>
+
+       <template id="leave_form_c_layout">
+        <t t-set="company" t-value="user.company_id"/>
+        <div t-attf-class="header" style="height:160pt;border:0px solid black;border-bottom:0px">
+            <div class="row">
+                <!-- Left side: Company Details -->
+                <div class="col-3" style="padding:10px;font-size:11px;">
+                    <div style="line-height:1.4;">
+                        <strong style="font-size:12px;color:#333;"><t t-esc="company.name"/></strong><br/>
+                        <t t-if="company.street">
+                            <t t-esc="company.street"/><br/>
+                        </t>
+                        <t t-if="company.street2">
+                            <t t-esc="company.street2"/><br/>
+                        </t>
+                        <t t-if="company.city or company.zip">
+                            <t t-esc="company.zip"/> <t t-esc="company.city"/><br/>
+                        </t>
+                        <t t-if="company.state_id">
+                            <t t-esc="company.state_id.name"/><br/>
+                        </t>
+                        <t t-if="company.country_id">
+                            <t t-esc="company.country_id.name"/><br/>
+                        </t>
+                        <t t-if="company.phone">
+                            <strong>Tel:</strong> <t t-esc="company.phone"/><br/>
+                        </t>
+                        <t t-if="company.email">
+                            <strong>Email:</strong> <t t-esc="company.email"/><br/>
+                        </t>
+                        <t t-if="company.website">
+                            <strong>Web:</strong> <t t-esc="company.website"/>
+                        </t>
+                    </div>
+                </div>
+                
+                <!-- Center: Title -->
+                <div class="col-6 text-center">
+                    <h3 style="color:#333;margin-bottom:5px;"><strong><t t-esc="company.name"/></strong></h3>
+                    <h5 style="color:blue;margin-bottom:8px;"><strong><b>LEAVE APPLICATION</b></strong></h5>
+                    <h5 style="color:red;margin-bottom:8px;"><b><b>(Form C)</b></b></h5>
+                    <h6 style="color:black;margin-bottom:0px;"><b><b>Management Approval</b></b></h6>
+                </div>
+                
+                <!-- Right side: Logo -->
+                <div class="col-3 text-end" style="padding:3px;">
+                     <t t-if="company.logo">
+                        <img t-attf-src="data:image/*;base64,{{company.logo}}" style="max-height:80pt;max-width:130pt;"/>
+                    </t>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}" t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <t t-out="0"/>
+        </div>
+
+        <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+            <div t-if="report_type == 'pdf'" class="text-muted">
+                Page: <span class="page"/> / <span class="topage"/>
+            </div>
+        </div>
+    </template>
+
+        <template id="report_leave_req_form_doc">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="somerset_leave_custom.somerset_leave_request_form_management"/>
+                </t>
+            </t>
+        </template>
+</odoo>

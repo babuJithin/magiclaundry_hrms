@@ -1,0 +1,12 @@
+<odoo>
+    <record id="ir_cron_monthly_leave_allocation" model="ir.cron">
+        <field name="name">Monthly Leave Allocation</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave_allocation"/>
+        <field name="state">code</field>
+        <field name="code">model.allocation_scheduler()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="nextcall" eval="(DateTime.now() + relativedelta(months=1, day=1) - relativedelta(days=1)).replace(hour=9, minute=0, second=0).strftime('%Y-%m-%d %H:%M:%S')" />
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

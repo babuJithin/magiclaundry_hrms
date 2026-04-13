@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+view_sif.csv.report,view.sif.csv.report,payroll_sif_report.model_sif_csv_report,,1,1,1,1

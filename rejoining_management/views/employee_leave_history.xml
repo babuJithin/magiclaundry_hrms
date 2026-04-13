@@ -1,0 +1,85 @@
+<odoo>
+    <data>
+         <record id="act_employee_leave" model="ir.actions.act_window">
+            <field name="name">Leave History</field>
+            <field name="res_model">employee.rejoin.history</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('employee_id', '=', active_id)]</field>
+            <field name="context">{
+                'search_default_employee_id': [active_id],
+                'default_employee_id': active_id,
+                }
+            </field>
+          <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Create a New Record.....
+                </p>
+            </field>
+        </record>
+<!--        placing leave history button in employee profile-->
+         <record model="ir.ui.view" id="ticket_hr_employee_inherit_form_view">
+            <field name="name">hr.employee.form.inherit.view</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button class="oe_stat_button" name="%(act_employee_leave)d" type="action" icon="fa-history">
+                    <field string="Leave History" name="leave_history_count" widget="statinfo"/>
+                        </button>
+
+                </xpath>
+            </field>
+        </record>
+        <!-- Tree View -->
+        <record id="view_employee_leave_history_tree" model="ir.ui.view">
+            <field name="name">employee.leave.history.tree</field>
+            <field name="model">employee.rejoin.history</field>
+            <field name="arch" type="xml">
+                <list string="Rejoin History" sample="1">
+                    <field name="employee_id"/>
+                    <field name="leave_from"/>
+                    <field name="leave_to"/>
+                    <field name="no_of_days"/>
+                    <field name="resumption_date"/>
+                    <field name="leave_type"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_employee_leave_history_form" model="ir.ui.view">
+            <field name="name">employee.leave.history.form</field>
+            <field name="model">employee.rejoin.history</field>
+            <field name="arch" type="xml">
+                <form string="leave History">
+                    <header>
+
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="leave_from"/>
+                            <field name="leave_to"/>
+                            <field name="no_of_days"/>
+                            <field name="resumption_date"/>
+                            <field name="leave_type"/>
+                            <field name="air_ticket"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- clicked rejoin history (menu) window -->
+        <record id="action_rejoin_history" model="ir.actions.act_window">
+            <field name="name">Employee Leave History</field>
+            <field name="res_model">employee.rejoin.history</field>
+            <field name="view_mode">list,form</field>
+            <field name="target">main</field>
+</record>
+
+
+      <menuitem id="main_menu_employee_rejoin" name="Employee Rejoin"  parent="hr.menu_hr_root"  sequence="6"/>
+      <menuitem id="employee_rejoin_history" name="Leave History" action="action_rejoin_history" parent="main_menu_employee_rejoin" sequence="3"/>
+
+  </data>
+</odoo>

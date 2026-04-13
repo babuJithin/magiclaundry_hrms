@@ -1,0 +1,43 @@
+<odoo>
+  <data>
+    <record model="ir.ui.view" id="hr_payslip_custom_payment_cycle">
+      <field name="name">employee payslip payment cycle automation</field>
+      <field name="model">hr.payslip</field>
+      <field name="inherit_id" ref="om_hr_payroll.view_hr_payslip_form"/>
+      <field name="arch" type="xml">
+<!--        <xpath expr="//field[@name='contract_id']" position="after">-->
+<!--           <field name="total_overtime_hrs" readonly='False' force_save="1" widget="float_time"/>-->
+<!--           <field name="total_public_ot_hrs" readonly='False' force_save="1" widget="float_time"/>-->
+<!--            <field name="total_friday_ot" readonly='False' force_save="1" widget="float_time"/>-->
+<!--           <field name="current_month_days" readonly='False' force_save="1" visible="1"/>-->
+<!--        </xpath>-->
+            <xpath expr="//field[@name='struct_id']" position="after">
+                <field name="total_overtime_hrs" readonly='False' force_save="1" widget="float_time"/>
+                <field name="total_public_ot_hrs" readonly='False' force_save="1" widget="float_time"/>
+                <field name="total_friday_ot" readonly='False' force_save="1" widget="float_time"/>
+                <field name="current_month_days" readonly='False' force_save="1" visible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='struct_id']" position="after">
+            <field name="working_days_count" readonly="1"/>
+                <field name="absent_days_count" readonly="1"/>
+        </xpath>
+      </field>
+    </record>
+
+
+        <record model="ir.ui.view" id="timesheet_inherit_view">
+            <field name="name">timesheet_inherit_tree</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='unit_amount']" position="after">
+                    <field name="overtime_hours"/>
+                    <field name="public_ot"  widget="float_time"/>
+                     <field name="friday_ot"  widget="float_time"/>
+                </xpath>
+            </field>
+      </record>
+
+
+  </data>
+</odoo>

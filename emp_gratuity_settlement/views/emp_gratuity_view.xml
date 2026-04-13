@@ -1,0 +1,185 @@
+<odoo>
+  <data>
+
+        <record id="employee_gratuity_tree" model="ir.ui.view">
+            <field name="name">hr.gratuity.tree</field>
+            <field name="model">hr.gratuity</field>
+            <field name="arch" type="xml">
+                <list string="Employee Gratuity">
+                    <field name ="name"/>
+                    <field name ="employee_name"/>
+                    <field name ="gratuity_amount"   sum="Total amount"  widget="monetary" />
+                    <field name="currency_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name ="state"/>
+
+                </list>
+            </field>
+        </record>
+
+
+
+      <record id="employee_gratuity_form" model="ir.ui.view">
+    <field name="name">hr.gratuity.form</field>
+    <field name="model">hr.gratuity</field>
+    <field name="arch" type="xml">
+        <form string="Employee Gratuity">
+            <header>
+                <!-- <button name="reset" type="object" string="Reset" class="oe_highlight" modifiers="{'invisible': [('state','not in',['draft','validate','approve'])]}"/> -->
+                <button name="calculate_settlement" type="object" string="Compute" class="oe_highlight"
+                        groups="employee_resignation.emp_resignation_group_approver"
+                        invisible="state not in ('draft')"
+                        />
+                <button name="action_validate" type="object" string="Validate" class="oe_highlight"
+                        groups="employee_resignation.emp_resignation_group_approver"
+                        invisible="state not in ('draft')"
+                        />
+                <button name="action_approve" type="object" string="Approve" class="oe_highlight"
+                        groups="employee_resignation.emp_resignation_group_approver"
+                        invisible="state not in ('validate')"
+                       />
+                <button name="cancel_function" type="object" string="Cancel"
+                        groups="employee_resignation.emp_resignation_group_approver"
+                        invisible="state not in ('draft','validate')"
+                        />
+                <button name="draft_function" type="object" string="Set to Draft"
+                        groups="employee_resignation.emp_resignation_group_approver"
+                        invisible="state not in ('cancel')"
+                        />
+
+                <field name="state" widget="statusbar" statusbar_visible="draft,validate,approve"/>
+            </header>
+
+            <sheet>
+                <div class="oe_title">
+                    <h1>
+                        <field name="name" readonly="1"/>
+                    </h1>
+                </div>
+
+                <table>
+                    <tr>
+                        <h2>
+                            <td>
+                                <group>
+                                    <field name="employee_name" string="Employee" required="True"
+                                           options="{'no_create': True}" domain="[('resigned','=',True)]"
+                                           modifiers="{'readonly': [('state','=','approve')]}"/>
+                                </group>
+                            </td>
+                        </h2>
+                    </tr>
+                </table>
+
+                <group>
+                    <group>
+                        <field name="joined_date" required="True"
+                               modifiers="{'readonly': [('state','=','approve')]}"/>
+                        <field name="contract_id" modifiers="{'invisible': True}"/>
+                        <field name="date_of_exit"/>
+                        <field name="net_salary" modifiers="{'invisible': True}"/>
+
+                        <field name="gratuity_confirm_date" modifiers="{'invisible': True}"/>
+                        <field name="comments"/>
+                    </group>
+
+                    <group>
+                        <field name="date" readonly="True"/>
+
+                        <field name="gratuity_amount" readonly="True"
+                               modifiers="{'invisible': True}"/>
+                        <field name="words" modifiers="{'invisible': True}"/>
+
+                    </group>
+                </group>
+
+                <notebook modifiers="{'invisible': [('salary','=',0)]}">
+                    <page name="salary_breakdown" string="Salary Breakdown">
+                        <group>
+                            <group string="Salary Details">
+                                <field name="salary" force_save="1"
+                                       modifiers="{'invisible': [('salary','=',0)]}"/>
+                                <field name="hra_allw" force_save="1"
+                                       modifiers="{'invisible': [('hra_allw','=',0)]}"/>
+                                <field name="living_allw" force_save="1"
+                                       modifiers="{'invisible': [('living_allw','=',0)]}"/>
+
+                                <field name="transportation_allw" force_save="1"
+                                       modifiers="{'invisible': [('transportation_allw','=',0)]}"/>
+                                <field name="food_allw" force_save="1"
+                                       modifiers="{'invisible': [('food_allw','=',0)]}"/>
+
+                                <field name="prof_allw" force_save="1"
+                                       modifiers="{'invisible': [('prof_allw','=',0)]}"/>
+                                <field name="social_allw" force_save="1"
+                                       modifiers="{'invisible': [('social_allw','=',0)]}"/>
+
+                                <field name="settlement_salary" widget="monetary" force_save="1"
+                                       modifiers="{'invisible': True}"/>
+                            </group>
+                        </group>
+                    </page>
+
+                    <page string="Gratuity Details">
+                        <group>
+
+                            <group name="gratuity" string="Gratuity">
+                                <field name="gratuity_days"/>
+                                <field name="gratuity_entitle_days"/>
+                                <field name="gratuity_amount"/>
+                                <field name="final_leave_in_cash"/>
+                                <field name="exit_month_net"/>
+                                <field name="total_payable_amount"/>
+                            </group>
+                        </group>
+                    </page>
+
+                    <page string="Preparation &amp; Approval">
+                        <group>
+                            <group>
+                                <field name="prepared_by"/>
+                                <field name="checked_by"/>
+<!--                                <field name="noted_by"/>-->
+<!--                                <field name="approved_by" widget="many2many_tags"/>-->
+                            </group>
+                        </group>
+                    </page>
+                </notebook>
+            </sheet>
+
+
+        </form>
+    </field>
+</record>
+
+
+
+
+        <record id="action_employee_gratuity" model="ir.actions.act_window">
+           <field name="name">Gratuity Settlement</field>
+           <field name="res_model">hr.gratuity</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+      <record  model="ir.ui.view" id="search_gratuity_employee_view">
+            <field name="name">hr.gratuity.search</field>
+            <field name="model">hr.gratuity</field>
+            <field name="arch" type="xml">
+                <search string="Search Alias">
+                    <separator/>
+                     <field name="employee_name" string="Employee" filter_domain="['|',('employee_name.emp_id','ilike',self),('employee_name.name','ilike',self)]" />
+                     <field name="employee_name" string="Employee Number" filter_domain="[('employee_name.emp_id','ilike',self)]" />
+                </search>
+            </field>
+    </record>
+
+
+        <menuitem id="employee_gratuity" name="Employee Settlement" parent="hr.menu_hr_root"
+                   sequence="30" groups="hr.group_hr_manager"/>
+        <menuitem id="gratuity_creation" name="Gratuity" parent="employee_gratuity"
+                  action="action_employee_gratuity"  sequence="1"/>
+
+
+
+  </data>
+</odoo>

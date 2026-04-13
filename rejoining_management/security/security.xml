@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="emp_rejoining_group_officer" model="res.groups">
+            <field name="name">Officer</field>
+        </record>
+    </data>
+</odoo>
